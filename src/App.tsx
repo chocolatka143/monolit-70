@@ -1,18 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Atelier } from './components/Atelier'
 import { CartDrawer, type CartLine } from './components/CartDrawer'
-import { Catalog, type SortId } from './components/Catalog'
 import { DeliveryFaq } from './components/DeliveryFaq'
 import { Footer, LegalModal } from './components/Footer'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { ProductModal } from './components/ProductModal'
-import {
-  getFigurine,
-  type CategoryId,
-  type KnightViewId,
-  type SizeId,
-} from './data/figurines'
+import { Series } from './components/Series'
+import { getFigurine, type CategoryId, type SizeId } from './data/figurines'
 import { readJson, writeJson } from './lib/storage'
 
 const FAVORITES_KEY = 'monolit70-favorites'
@@ -27,10 +22,8 @@ export default function App() {
   const [cart, setCart] = useState<CartLine[]>(() => readJson(CART_KEY, []))
   const [category, setCategory] = useState<CategoryId | 'all'>('all')
   const [favoritesOnly, setFavoritesOnly] = useState(false)
-  const [sort, setSort] = useState<SortId>('default')
   const [openId, setOpenId] = useState<string | null>(null)
   const [size, setSize] = useState<SizeId>('70')
-  const [view, setView] = useState<KnightViewId>('studio')
   const [cartOpen, setCartOpen] = useState(false)
   const [legal, setLegal] = useState<'offer' | 'privacy' | null>(null)
   const [toast, setToast] = useState('')
@@ -76,16 +69,15 @@ export default function App() {
     setToast(figurine ? `${figurine.name} · ${nextSize} см в корзине` : 'Добавлено в корзину')
   }
 
-  function openProduct(id: string, nextView: KnightViewId = 'studio') {
+  function openProduct(id: string) {
     setOpenId(id)
     setSize('70')
-    setView(nextView)
   }
 
   function showFavorites() {
-    setFavoritesOnly(true)
+    setFavoritesOnly((value) => !value)
     setCategory('all')
-    scrollTo('catalog')
+    scrollTo('series')
   }
 
   return (
@@ -97,22 +89,13 @@ export default function App() {
         onFavorites={showFavorites}
         onCart={() => setCartOpen(true)}
       />
-      <Hero
-        onCatalog={() => scrollTo('catalog')}
-        onKnightAngles={() => openProduct('18', 'front')}
-        onOpen={(id) => openProduct(id)}
-      />
-      <Catalog
+      <Hero onOpen={openProduct} />
+      <Series
         category={category}
         favoritesOnly={favoritesOnly}
         favorites={favorites}
-        sort={sort}
         onCategory={setCategory}
-        onFavoritesOnly={() => setFavoritesOnly((value) => !value)}
-        onSort={setSort}
-        onOpen={(id) => openProduct(id)}
-        onFavorite={toggleFavorite}
-        onAdd={(id) => addToCart(id, '70')}
+        onOpen={openProduct}
       />
       <Atelier />
       <DeliveryFaq />
@@ -122,10 +105,8 @@ export default function App() {
         <ProductModal
           figurine={openFigurine}
           size={size}
-          view={view}
           favorite={favorites.includes(openFigurine.id)}
           onSize={setSize}
-          onView={setView}
           onFavorite={() => toggleFavorite(openFigurine.id)}
           onAdd={() => addToCart(openFigurine.id, size)}
           onClose={() => setOpenId(null)}

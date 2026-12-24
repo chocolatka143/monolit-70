@@ -23,13 +23,13 @@ export type Figurine = {
   description: string
 }
 
-export const CATEGORIES: { id: CategoryId | 'all'; label: string }[] = [
+export const SERIES_FILTERS: { id: CategoryId | 'all'; label: string }[] = [
   { id: 'all', label: 'Все' },
-  { id: 'cut', label: 'Разрез и механика' },
-  { id: 'stone', label: 'Фактуры и камень' },
-  { id: 'led', label: 'Капсулы и LED' },
-  { id: 'street', label: 'Стритвир-обвес' },
-  { id: 'pop', label: 'Поп-арт и ретро' },
+  { id: 'cut', label: 'Механика' },
+  { id: 'stone', label: 'Камень' },
+  { id: 'led', label: 'Капсулы' },
+  { id: 'street', label: 'Стритвир' },
+  { id: 'pop', label: 'Поп-арт' },
 ]
 
 export const CATEGORY_LABEL: Record<CategoryId, string> = {
@@ -391,4 +391,44 @@ export function heightLabel(size: SizeId): string {
 
 export function getFigurine(id: string): Figurine | undefined {
   return FIGURINES.find((item) => item.id === id)
+}
+
+export const KNIGHT_ID = '18'
+
+export const SERIES_FIGURINES = FIGURINES.filter((item) => item.id !== KNIGHT_ID)
+
+export function exhibitNumber(id: string): string {
+  if (id === KNIGHT_ID) return '01'
+  const index = SERIES_FIGURINES.findIndex((item) => item.id === id)
+  return String(index + 2).padStart(2, '0')
+}
+
+export function exhibitLabel(id: string): string {
+  return id === KNIGHT_ID ? 'ИЗДЕЛИЕ №1' : `№${exhibitNumber(id)}`
+}
+
+export type GallerySlide = {
+  id: string
+  label: string
+  src: string
+  position: string
+  zoom: number
+}
+
+export function slidesFor(figurine: Figurine): GallerySlide[] {
+  if (figurine.id === KNIGHT_ID) {
+    return KNIGHT_VIEWS.map((view) => ({
+      id: view.id,
+      label: view.label,
+      src: view.src,
+      position: 'center center',
+      zoom: 1,
+    }))
+  }
+
+  return [
+    { id: 'full', label: 'Общий вид', src: figurine.image, position: 'center 18%', zoom: 1 },
+    { id: 'close', label: 'Крупный план', src: figurine.image, position: 'center 6%', zoom: 1.62 },
+    { id: 'detail', label: 'Детали', src: figurine.image, position: 'center 52%', zoom: 1.78 },
+  ]
 }

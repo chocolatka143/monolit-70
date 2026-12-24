@@ -20,13 +20,7 @@ export function Header({
           <span>MONOLIT</span>
           <span className="wm-70">70</span>
         </span>
-        <span className="drop">DROP 01</span>
       </a>
-      <nav className="site-nav" aria-label="Разделы">
-        <a href="#catalog">Каталог</a>
-        <a href="#atelier">Мастерская</a>
-        <a href="#delivery">Доставка и FAQ</a>
-      </nav>
       <div className="actions">
         <button
           className={`pill fav${favoritesOnly ? ' is-on' : ''}`}

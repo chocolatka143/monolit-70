@@ -15,7 +15,8 @@ export function Footer({ onLegal }: FooterProps) {
       <div>
         <h3>РАЗДЕЛЫ</h3>
         <div className="footer-links">
-          <a href="#catalog">Каталог</a>
+          <a href="#series">Серия 2</a>
+          <a href="#top">Изделие №1</a>
           <a href="#atelier">Мастерская</a>
           <a href="#delivery">Доставка и FAQ</a>
         </div>

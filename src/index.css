@@ -1,52 +1,53 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f6f5f1;
-  --card: #fff;
-  --line: #e4e3dd;
-  --ink: #141416;
-  --graphite: #62636a;
+  --bg: #1a1c21;
+  --bg-deep: #15171b;
+  --surface: #22252c;
+  --glass: rgba(26, 28, 33, 0.88);
+  --line: rgba(255, 255, 255, 0.09);
+  --ink: #f3f4f6;
+  --graphite: #9fa6b2;
   --cobalt: #1e40ff;
-  --cobalt-t: #eaefff;
-  --cobalt-l: #6c8cff;
+  --cobalt-text: #4d6bff;
+  --cobalt-label: #8aa0ff;
+  --cobalt-t: rgba(77, 107, 255, 0.16);
   --u: "Unbounded", sans-serif;
   --m: "Manrope", sans-serif;
   --j: "JetBrains Mono", monospace;
   --grain: repeating-linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0.04) 0 1px,
-    rgba(0, 0, 0, 0.06) 1px 2px,
+    rgba(255, 255, 255, 0.05) 0 1px,
+    rgba(0, 0, 0, 0.1) 1px 2px,
     rgba(255, 255, 255, 0) 2px 3px
   );
   --steel: var(--grain),
     linear-gradient(
       168deg,
-      #1d2128 0%,
-      #2e343e 22%,
-      #4a5260 40%,
-      #5e6775 46%,
-      #3b424d 56%,
-      #272c34 78%,
-      #171a20 100%
+      #7c8697 0%,
+      #4c5464 10%,
+      #292e37 32%,
+      #3d4554 62%,
+      #242830 100%
     );
   --steel-plate: var(--grain),
     linear-gradient(
       160deg,
-      #1b1f25 0%,
-      #2c323b 30%,
-      #434b58 46%,
-      #333a44 58%,
-      #23282f 80%,
-      #16191e 100%
+      #7c8697 0%,
+      #4c5464 12%,
+      #292e37 36%,
+      #3a4150 64%,
+      #242830 100%
     );
-  --steel-edge: #3f4652;
-  --steel-hi: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(0, 0, 0, 0.55);
-  --steel-cast: 0 10px 24px rgba(14, 16, 22, 0.24), 0 3px 8px rgba(14, 16, 22, 0.16);
-  --steel-cast-sm: 0 4px 10px rgba(14, 16, 22, 0.26), 0 1px 3px rgba(14, 16, 22, 0.18);
-  --steel-text: #f4f6fa;
-  --steel-line: linear-gradient(90deg, #252a33, #6a7382, #252a33);
-  --matte: #efece5;
-  --matte-line: #b8b4ac;
+  --steel-edge: rgba(255, 255, 255, 0.18);
+  --steel-hi: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(0, 0, 0, 0.55);
+  --steel-cast: 0 18px 44px rgba(0, 0, 0, 0.55);
+  --steel-cast-sm: 0 10px 24px rgba(0, 0, 0, 0.48);
+  --steel-text: #f3f4f6;
+  --steel-type: 0 1px 1px rgba(0, 0, 0, 0.72);
+  --steel-line: linear-gradient(90deg, #292e37, #7c8697, #292e37);
+  --plate-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
+  --concrete-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
   --header-h: 72px;
 }
 
@@ -56,6 +57,7 @@
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 html,
@@ -66,7 +68,13 @@ body,
 
 html,
 body {
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    var(--concrete-noise),
+    radial-gradient(1100px 640px at 8% -8%, rgba(255, 255, 255, 0.045), transparent 52%),
+    radial-gradient(900px 560px at 96% 108%, rgba(0, 0, 0, 0.42), transparent 54%),
+    linear-gradient(180deg, #1a1c21 0%, #15171b 100%);
+  background-blend-mode: overlay, normal, normal, normal;
   color: var(--ink);
   font-family: var(--m);
   -webkit-font-smoothing: antialiased;
@@ -91,6 +99,7 @@ input,
 select,
 textarea {
   font: inherit;
+  color: inherit;
 }
 
 button {
@@ -98,7 +107,7 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--cobalt);
+  outline: 2px solid var(--cobalt-text);
   outline-offset: 2px;
 }
 
@@ -112,8 +121,10 @@ button {
   justify-content: space-between;
   gap: 16px;
   padding: 0 48px;
-  background: rgba(246, 245, 241, 0.92);
-  backdrop-filter: blur(12px);
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
 }
 
 .site-header::after {
@@ -122,9 +133,9 @@ button {
   left: 0;
   right: 0;
   bottom: -1px;
-  height: 1.5px;
+  height: 1px;
   background: var(--steel-line);
-  opacity: 0.28;
+  opacity: 0.42;
   pointer-events: none;
 }
 
@@ -143,6 +154,7 @@ button {
   font-size: 20px;
   letter-spacing: -0.02em;
   white-space: nowrap;
+  color: var(--ink);
 }
 
 .wm-70 {
@@ -157,6 +169,7 @@ button {
   box-shadow: var(--steel-hi), var(--steel-cast-sm);
   font-size: 16px;
   line-height: 1;
+  text-shadow: var(--steel-type);
 }
 
 .actions {
@@ -176,18 +189,19 @@ button {
   font-weight: 700;
   font-size: 14px;
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--surface);
   color: var(--ink);
 }
 
 .pill.fav {
-  background: var(--matte);
-  border-color: var(--matte-line);
+  background: var(--surface);
+  border-color: var(--line);
   box-shadow: none;
 }
 
 .pill.fav.is-on {
-  border-color: var(--ink);
+  border-color: var(--cobalt-text);
+  color: var(--ink);
 }
 
 .pill.fav .h {
@@ -211,6 +225,7 @@ button {
   border-color: var(--steel-edge);
   box-shadow: var(--steel-hi), var(--steel-cast);
   padding-right: 8px;
+  text-shadow: var(--steel-type);
 }
 
 .pill.cart .cnt {
@@ -223,7 +238,7 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 0 1.5px rgba(244, 246, 250, 0.28);
+  box-shadow: 0 0 0 1.5px rgba(243, 244, 246, 0.28);
 }
 
 .hero-runway {
@@ -242,7 +257,7 @@ button {
   grid-template-columns: minmax(280px, 0.9fr) minmax(320px, 1.1fr);
   align-items: center;
   padding: calc(var(--header-h) + 12px) 48px 28px;
-  background: var(--bg);
+  background: transparent;
 }
 
 .hero-title {
@@ -256,11 +271,12 @@ button {
   max-width: 100%;
   position: relative;
   z-index: 2;
+  color: var(--ink);
 }
 
 .hero-title span {
   display: block;
-  color: var(--cobalt);
+  color: var(--cobalt-text);
 }
 
 .knight-hit {
@@ -275,31 +291,42 @@ button {
 
 .knight-frame {
   display: block;
+  position: relative;
   width: min(100%, 520px);
   height: 100%;
   overflow: hidden;
   border-radius: 8px;
-  border: 3.5px solid transparent;
+  border: 3px solid transparent;
   background:
-    linear-gradient(#1a1d22, #1a1d22) padding-box,
+    linear-gradient(#15171b, #15171b) padding-box,
     linear-gradient(
         135deg,
-        #171a20 0%,
-        #3a414c 18%,
-        #5e6775 30%,
-        #2c323b 46%,
-        #1d2128 64%,
-        #474f5c 82%,
-        #1a1d23 100%
+        #292e37 0%,
+        #4c5464 22%,
+        #7c8697 38%,
+        #4c5464 54%,
+        #242830 78%,
+        #292e37 100%
       )
       border-box;
   box-shadow:
-    0 0 0 1px #0f1115,
-    0 18px 36px rgba(14, 16, 22, calc(0.08 + 0.22 * var(--p))),
-    0 4px 10px rgba(14, 16, 22, 0.16);
+    0 0 0 1px var(--steel-edge),
+    0 18px 44px rgba(0, 0, 0, calc(0.28 + 0.27 * var(--p))),
+    var(--plate-shadow);
   transform: scale(calc(var(--scale-start) - (var(--scale-start) - 0.78) * var(--p)));
   transform-origin: center 18%;
   will-change: transform;
+}
+
+.knight-frame::after,
+.exhibit-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 0 46px rgba(0, 0, 0, 0.28);
 }
 
 .knight-frame img {
@@ -326,6 +353,7 @@ button {
   font-weight: 600;
   font-size: 14px;
   letter-spacing: 0.04em;
+  color: var(--ink);
 }
 
 .hero-caption span {
@@ -347,8 +375,10 @@ button {
   top: var(--header-h);
   z-index: 25;
   padding: 18px 48px 14px;
-  background: rgba(246, 245, 241, 0.94);
-  backdrop-filter: blur(12px);
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
 }
 
 .series-title {
@@ -358,6 +388,7 @@ button {
   font-size: clamp(64px, 12vw, 148px);
   line-height: 0.86;
   letter-spacing: -0.05em;
+  color: var(--ink);
   transform: scale(calc(1 - 0.55 * var(--s)));
   transform-origin: left center;
   will-change: transform;
@@ -378,8 +409,8 @@ button {
 .jump {
   height: 36px;
   border-radius: 999px;
-  border: 1px solid var(--matte-line);
-  background: var(--matte);
+  border: 1px solid var(--line);
+  background: var(--surface);
   padding: 0 14px;
   font-weight: 600;
   font-size: 13px;
@@ -388,8 +419,8 @@ button {
 }
 
 .jump.active {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: var(--cobalt);
+  border-color: var(--cobalt);
   color: #fff;
 }
 
@@ -421,9 +452,17 @@ button {
 
 .exhibit-photo {
   display: block;
+  position: relative;
   aspect-ratio: 3 / 4;
   overflow: hidden;
-  background: #ddd;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#15171b, #15171b) padding-box,
+    linear-gradient(135deg, #292e37 0%, #4c5464 28%, #7c8697 46%, #242830 100%) border-box;
+  box-shadow:
+    0 0 0 1px var(--steel-edge),
+    var(--plate-shadow);
 }
 
 .exhibit-photo img {
@@ -445,6 +484,7 @@ button {
   letter-spacing: 0.08em;
   padding: 6px 10px 5px;
   box-shadow: var(--steel-hi), var(--steel-cast-sm);
+  text-shadow: var(--steel-type);
 }
 
 .exhibit-name {
@@ -455,6 +495,7 @@ button {
   font-size: clamp(28px, 4vw, 48px);
   line-height: 1.02;
   letter-spacing: -0.04em;
+  color: var(--ink);
 }
 
 .exhibit-meta {
@@ -464,6 +505,7 @@ button {
   font-family: var(--j);
   font-weight: 600;
   font-size: 15px;
+  color: var(--ink);
 }
 
 .exhibit-cue {
@@ -479,7 +521,8 @@ button {
   padding: 36px 20px;
   text-align: center;
   color: var(--graphite);
-  background: var(--matte);
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 12px;
 }
 
@@ -495,9 +538,9 @@ button {
   left: 48px;
   right: 48px;
   top: 0;
-  height: 1.5px;
+  height: 1px;
   background: var(--steel-line);
-  opacity: 0.35;
+  opacity: 0.42;
 }
 
 .eyebrow {
@@ -515,6 +558,7 @@ button {
   letter-spacing: -0.03em;
   margin: 8px 0 0;
   text-transform: uppercase;
+  color: var(--ink);
 }
 
 .atelier-grid,
@@ -528,8 +572,8 @@ button {
 .atelier-card,
 .delivery-card,
 .faq-item {
-  background: var(--matte);
-  border: 1px solid var(--matte-line);
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 12px;
 }
 
@@ -542,7 +586,7 @@ button {
   font-family: var(--j);
   font-size: 12px;
   letter-spacing: 0.12em;
-  color: var(--cobalt);
+  color: var(--cobalt-label);
   font-weight: 600;
 }
 
@@ -553,6 +597,7 @@ button {
   line-height: 1.25;
   letter-spacing: -0.03em;
   margin: 16px 0 10px;
+  color: var(--ink);
 }
 
 .atelier-card p,
@@ -607,7 +652,7 @@ button {
 
 .faq-item .mark {
   font-family: var(--j);
-  color: var(--cobalt);
+  color: var(--cobalt-label);
 }
 
 .site-footer {
@@ -624,9 +669,9 @@ button {
   left: 0;
   right: 0;
   top: 0;
-  height: 1.5px;
+  height: 1px;
   background: var(--steel-line);
-  opacity: 0.35;
+  opacity: 0.42;
 }
 
 .site-footer p,
@@ -643,6 +688,7 @@ button {
   font-size: 13px;
   letter-spacing: 0.04em;
   margin: 0 0 10px;
+  color: var(--ink);
 }
 
 .footer-links {
@@ -662,7 +708,7 @@ button.linkish {
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(20, 20, 22, 0.46);
+  background: rgba(8, 9, 12, 0.72);
   z-index: 60;
   display: flex;
   justify-content: flex-end;
@@ -678,18 +724,31 @@ button.linkish {
   width: min(1120px, 100%);
   max-height: min(92vh, 940px);
   overflow: auto;
-  background: var(--bg);
+  background: var(--surface);
   border-radius: 16px;
   border: 1px solid var(--line);
-  box-shadow: 0 24px 60px rgba(14, 16, 22, 0.28);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
+  color: var(--ink);
 }
 
 .gallery-shell {
   position: relative;
-  background: #16191e;
+  background: var(--bg-deep);
   min-height: 520px;
+}
+
+.gallery-shell::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 78px;
+  background: linear-gradient(transparent, rgba(8, 9, 12, 0.58));
+  pointer-events: none;
+  z-index: 1;
 }
 
 .gallery {
@@ -712,6 +771,7 @@ button.linkish {
   scroll-snap-stop: always;
   overflow: hidden;
   min-height: 520px;
+  background: var(--bg-deep);
 }
 
 .gallery-slide img {
@@ -725,7 +785,7 @@ button.linkish {
 
 .look-modal.is-knight .gallery-slide img {
   object-fit: contain;
-  background: #eceae4;
+  background: var(--bg-deep);
 }
 
 .gallery-nav {
@@ -741,6 +801,8 @@ button.linkish {
   box-shadow: var(--steel-hi), var(--steel-cast-sm);
   font-size: 28px;
   line-height: 1;
+  z-index: 2;
+  text-shadow: var(--steel-type);
 }
 
 .gallery-nav.prev {
@@ -764,6 +826,8 @@ button.linkish {
   font-weight: 600;
   padding: 6px 10px 5px;
   box-shadow: var(--steel-hi), var(--steel-cast-sm);
+  z-index: 2;
+  text-shadow: var(--steel-type);
 }
 
 .gallery-dots {
@@ -774,13 +838,14 @@ button.linkish {
   display: flex;
   justify-content: center;
   gap: 6px;
+  z-index: 2;
 }
 
 .gallery-dots span {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: rgba(244, 246, 250, 0.38);
+  background: rgba(243, 244, 246, 0.38);
 }
 
 .gallery-dots span.on {
@@ -793,6 +858,7 @@ button.linkish {
   flex-direction: column;
   gap: 16px;
   overflow: auto;
+  background: var(--surface);
 }
 
 .modal-top {
@@ -808,14 +874,16 @@ button.linkish {
   letter-spacing: -0.03em;
   margin: 12px 0 0;
   line-height: 1.15;
+  color: var(--ink);
 }
 
 .icon-btn {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: 1px solid var(--matte-line);
-  background: var(--matte);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
   font-size: 20px;
   line-height: 1;
 }
@@ -831,8 +899,9 @@ button.linkish {
 .size-row button {
   height: 36px;
   border-radius: 999px;
-  border: 1px solid var(--matte-line);
-  background: var(--matte);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
   padding: 0 12px;
   font-weight: 600;
   font-size: 13px;
@@ -840,8 +909,8 @@ button.linkish {
 
 .view-tabs button.active,
 .size-row button.active {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: var(--cobalt);
+  border-color: var(--cobalt);
   color: #fff;
 }
 
@@ -849,6 +918,7 @@ button.linkish {
   font-family: var(--j);
   font-size: 28px;
   font-weight: 600;
+  color: var(--ink);
 }
 
 .spec-grid {
@@ -858,7 +928,7 @@ button.linkish {
 }
 
 .spec-grid div {
-  background: #fff;
+  background: var(--bg);
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 12px;
@@ -876,6 +946,7 @@ button.linkish {
 .spec-grid b {
   font-size: 14px;
   font-weight: 700;
+  color: var(--ink);
 }
 
 .modal-actions {
@@ -891,7 +962,7 @@ button.linkish {
 }
 
 .buy {
-  border: 1px solid var(--ink);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 999px;
   background: var(--cobalt);
   color: #fff;
@@ -899,17 +970,18 @@ button.linkish {
   font-weight: 700;
   font-size: 12px;
   letter-spacing: 0.02em;
-  box-shadow: 4px 4px 0 var(--ink);
+  box-shadow: 0 12px 28px rgba(30, 64, 255, 0.32);
 }
 
 .drawer {
   width: min(440px, 100%);
   height: 100%;
-  background: var(--bg);
+  background: var(--surface);
   border-left: 1px solid var(--line);
   display: flex;
   flex-direction: column;
-  box-shadow: -16px 0 40px rgba(14, 16, 22, 0.16);
+  box-shadow: -16px 0 40px rgba(0, 0, 0, 0.45);
+  color: var(--ink);
 }
 
 .drawer-head,
@@ -929,6 +1001,7 @@ button.linkish {
   font-family: var(--u);
   font-size: 22px;
   margin: 0;
+  color: var(--ink);
 }
 
 .drawer-body {
@@ -950,11 +1023,14 @@ button.linkish {
   height: 96px;
   object-fit: cover;
   border-radius: 8px;
+  border: 1px solid var(--steel-edge);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.4);
 }
 
 .cart-line h3 {
   margin: 0;
   font-size: 15px;
+  color: var(--ink);
 }
 
 .cart-line .size {
@@ -975,8 +1051,9 @@ button.linkish {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  border: 1px solid var(--matte-line);
-  background: var(--matte);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
 }
 
 .qty span {
@@ -990,8 +1067,8 @@ button.linkish {
   height: 32px;
   padding: 0 10px;
   border-radius: 999px;
-  border: 1px solid var(--matte-line);
-  background: var(--matte);
+  border: 1px solid var(--line);
+  background: var(--bg);
   color: var(--ink);
   font-size: 13px;
   font-weight: 600;
@@ -1010,13 +1087,14 @@ button.linkish {
   font-size: 13px;
   letter-spacing: 0.02em;
   white-space: nowrap;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--line);
 }
 
 .btn.primary {
   background: var(--cobalt);
   color: #fff;
-  box-shadow: 4px 4px 0 var(--ink);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 28px rgba(30, 64, 255, 0.32);
 }
 
 .btn.secondary {
@@ -1024,6 +1102,7 @@ button.linkish {
   color: var(--steel-text);
   border: 1px solid var(--steel-edge);
   box-shadow: var(--steel-hi), var(--steel-cast);
+  text-shadow: var(--steel-type);
 }
 
 .btn:disabled {
@@ -1046,6 +1125,7 @@ button.linkish {
   display: flex;
   justify-content: space-between;
   font-weight: 700;
+  color: var(--ink);
 }
 
 .total-row b {
@@ -1062,15 +1142,21 @@ button.linkish {
   gap: 6px;
   font-size: 13px;
   font-weight: 600;
+  color: var(--ink);
 }
 
 .checkout input,
 .checkout textarea {
-  border: 1px solid var(--matte-line);
-  background: #fff;
+  border: 1px solid var(--line);
+  background: var(--bg);
   border-radius: 10px;
   padding: 12px;
   color: var(--ink);
+}
+
+.checkout input::placeholder,
+.checkout textarea::placeholder {
+  color: var(--graphite);
 }
 
 .checkout textarea {
@@ -1094,21 +1180,26 @@ button.linkish {
   font-family: var(--j);
   font-size: 22px;
   font-weight: 600;
+  color: var(--ink);
 }
 
 .legal {
   width: min(640px, 100%);
-  background: var(--bg);
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 16px;
   padding: 28px;
   max-height: 86vh;
   overflow: auto;
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
 
 .legal h2 {
   font-family: var(--u);
   margin: 0 0 12px;
   font-size: 24px;
+  color: var(--ink);
 }
 
 .toast {
@@ -1125,6 +1216,7 @@ button.linkish {
   padding: 12px 18px;
   font-weight: 700;
   font-size: 14px;
+  text-shadow: var(--steel-type);
 }
 
 @media (max-width: 900px) {
@@ -1245,6 +1337,7 @@ button.linkish {
 
   .section h2 {
     font-size: 24px;
+    text-wrap: balance;
   }
 
   .atelier-grid,

@@ -1,0 +1,8 @@
+{
+  "name": "monolit-70",
+  "private": true,
+  "description": "Static storefront (HTML/CSS/JS for Timeweb Apps)",
+  "engines": {
+    "node": ">=18 <23"
+  }
+}
